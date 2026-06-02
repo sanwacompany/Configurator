@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #1a1a1a;
+  --color-paper: #F9F9F7;
+  --color-canvas: #FFFFFF;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased selection:bg-ink selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  .editorial-border {
+    @apply border border-ink/10;
+  }
+  
+  .editorial-card {
+    @apply bg-white border border-ink/10 transition-all duration-300;
+  }
+
+  .editorial-button-primary {
+    @apply bg-ink text-white py-4 px-8 uppercase text-[11px] tracking-[0.3em] font-bold hover:bg-neutral-800 transition-colors;
+  }
+
+  .editorial-button-outline {
+    @apply border border-ink text-ink py-4 px-8 uppercase text-[11px] tracking-[0.3em] font-bold hover:bg-ink hover:text-white transition-colors;
+  }
+
+  .micro-label {
+    @apply text-[10px] uppercase tracking-[0.2em] opacity-50 font-semibold;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-paper;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-ink/10 hover:bg-ink/20;
+}
